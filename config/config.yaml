@@ -1,0 +1,26 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+  workers: 4
+
+redis:
+  url: "redis://localhost:6379/0"
+  key_prefix: "rpc_pool"
+
+rate_limit:
+  enabled: true
+  default_rps: 100
+  default_daily: 10000
+  max_concurrent_global: 500
+
+metrics:
+  enabled: true
+  port: 9090
+
+admin:
+  enabled: true
+  api_key: "${ADMIN_API_KEY}"
+
+logging:
+  level: "info"
+  format: "text"

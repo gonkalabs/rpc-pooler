@@ -1,0 +1,10 @@
+services:
+  test:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: test
+    volumes:
+      - ./src:/app/src:ro
+      - ./tests:/app/tests:ro
+    entrypoint: []

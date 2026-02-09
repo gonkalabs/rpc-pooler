@@ -1,0 +1,86 @@
+chain_id: "gonka-mainnet"
+display_name: "Gonka Network"
+
+# Seed nodes — always in pool, never pruned (feel free to change)
+seed_nodes:
+  - url: "http://gonka.spv.re:26657"
+    type: official
+  - url: "http://185.216.21.98:26657"
+    type: official
+
+# Health check config
+health:
+  endpoint: "/status"
+  interval_seconds: 60
+  timeout_seconds: 10
+  sync_check_field: "result.sync_info.catching_up"
+  block_height_field: "result.sync_info.latest_block_height"
+  stale_threshold_blocks: 5
+
+# Discovery sources
+discovery:
+  chain_registry:
+    enabled: false
+    repo: "cosmos/chain-registry"
+    path: ""
+
+  peer_crawl:
+    enabled: true
+    max_depth: 2
+    net_info_endpoint: "/net_info"
+    max_peers_per_node: 50
+
+  participant_extraction:
+    # Participants are nested: response.active_participants.participants[]
+    enabled: true
+    base_url: "http://gonka.spv.re:8000"
+    endpoint: "/v1/epochs/current/participants"
+    list_path: "active_participants.participants"
+    url_field: "inference_url"
+    weight_field: "weight"
+    moniker_field: "index"
+
+  dns:
+    enabled: false
+
+# Routing strategies
+routing:
+  default_strategy: "fastest_first"
+  parallel_count: 3
+  timeout_ms: 6000
+
+  methods:
+    tx_search:
+      strategy: "fastest_first"
+      parallel_count: 2
+      timeout_ms: 15000
+      prefer_types: ["official"]
+    broadcast_tx_sync:
+      strategy: "broadcast"
+      parallel_count: 0
+      timeout_ms: 10000
+    broadcast_tx_async:
+      strategy: "broadcast"
+      parallel_count: 0
+      timeout_ms: 10000
+    broadcast_tx_commit:
+      strategy: "sequential"
+      parallel_count: 1
+      timeout_ms: 30000
+
+# Backoff config
+backoff:
+  base_seconds: 5
+  max_seconds: 60
+  multiplier: 2
+
+# LCD/REST API pool — proxies Cosmos SDK REST queries (port 1317)
+lcd:
+  enabled: true
+  port: 1317
+  health_endpoint: "/cosmos/base/tendermint/v1beta1/syncing"
+  health_timeout_seconds: 10
+  # Requests matching these path prefixes will be routed to LCD nodes
+  # Example: /gonka-mainnet/chain-api/productscience/... → LCD node:1317/productscience/...
+  path_prefixes:
+    - "chain-api"

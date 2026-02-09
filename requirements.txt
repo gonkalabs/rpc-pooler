@@ -1,0 +1,10 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+httpx>=0.28.0
+redis[hiredis]>=5.2.0
+pyyaml>=6.0.2
+prometheus-client>=0.21.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+websockets>=14.0
+anyio>=4.7.0
